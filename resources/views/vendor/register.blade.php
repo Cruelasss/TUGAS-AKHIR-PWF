@@ -64,16 +64,24 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-800 mb-1">Kategori jasa</label>
-                        <select class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-500 rounded-none shadow-sm" required>
-                            <option>Express</option>
-                            <option>Service AC</option>
-                            <option>Renovasi</option>
+                        <select name="category_id" class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-500 rounded-none shadow-sm" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="1">Kebersihan (Cleaning Service, Sedot WC)</option>
+                            <option value="2">Servis Elektronik (AC, Kulkas, TV, Mesin Cuci)</option>
+                            <option value="3">Pertukangan, Ledeng & Renovasi Bangunan</option>
+                            <option value="4">Otomotif (Bengkel Panggilan, Cuci Mobil)</option>
+                            <option value="5">Event Organizer & Fotografi</option>
+                            <option value="6">Jasa Pindahan & Logistik</option>
+                            <option value="7">Kecantikan, Spa & Pijat Panggilan</option>
+                            <option value="8">IT, Komputer & Jaringan</option>
+                            <option value="9">Kategori Lainnya</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-gray-800 mb-1">Sub kategori jasa</label>
-                        <input type="text" class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm" placeholder="Pilih Sub Kategori Jasa">
+                        <input type="hidden" name="subcategory_id" value="1">
+                        <input type="text" name="subcategory_text" class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm" placeholder="Contoh: Cuci AC Split, Tukang Cat, Pijat Refleksi, dll" required>
                     </div>
                 </div>
             </div>

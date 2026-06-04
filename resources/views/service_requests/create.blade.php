@@ -41,14 +41,22 @@
                             <div class="relative">
                                 <select name="category_id" class="w-full appearance-none rounded-xl border-slate-200 bg-slate-50 px-4 py-3 text-slate-700 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-medium" required>
                                     <option value="" disabled selected>Pilih Kategori...</option>
-                                    <option value="1">Service Elektronik (AC, Kulkas)</option>
-                                    <option value="2">Renovasi Bangunan</option>
-                                    <option value="3">Jasa Kebersihan (Cleaning)</option>
+                                    <option value="1">Kebersihan (Cleaning Service, Sedot WC)</option>
+                                    <option value="2">Servis Elektronik (AC, Kulkas, TV, Mesin Cuci)</option>
+                                    <option value="3">Pertukangan, Ledeng & Renovasi Bangunan</option>
+                                    <option value="4">Otomotif (Bengkel Panggilan, Cuci Mobil)</option>
+                                    <option value="5">Event Organizer & Fotografi</option>
+                                    <option value="6">Jasa Pindahan & Logistik</option>
+                                    <option value="7">Kecantikan, Spa & Pijat Panggilan</option>
+                                    <option value="8">IT, Komputer & Jaringan</option>
+                                    <option value="9">Kategori Lainnya</option>
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </div>
                             </div>
+                            
+                            <input type="hidden" name="subcategory_id" value="1">
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2">Kota / Lokasi <span class="text-pink-500">*</span></label>

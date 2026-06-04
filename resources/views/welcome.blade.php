@@ -110,10 +110,15 @@
                             </span>
                         </li>
                     </ul>
-                    <ul class="flex gap-3 text-sm leading-normal">
+                    <ul class="flex flex-col sm:flex-row gap-3 text-sm leading-normal mt-6">
                         <li>
-                            <a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover:border-white hover:bg-black hover:border-black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal">
-                                Deploy now
+                            <a href="{{ route('register') }}" class="inline-block px-5 py-2.5 bg-[#de2169] rounded-md border border-[#de2169] text-white font-bold text-sm leading-normal hover:bg-[#c21958] transition-colors shadow-md">
+                                Cari Jasa Sekarang
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('register') }}?role=vendor" class="inline-block px-5 py-2.5 bg-white rounded-md border-2 border-[#46A7B3] text-[#46A7B3] font-bold text-sm leading-normal hover:bg-[#f0f9fa] transition-colors shadow-sm">
+                                Gabung Menjadi Mitra
                             </a>
                         </li>
                     </ul>

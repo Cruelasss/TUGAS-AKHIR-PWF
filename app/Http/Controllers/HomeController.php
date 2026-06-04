@@ -16,6 +16,11 @@ class HomeController extends Controller
     public function dashboard()
     {
         $user = Auth::user();
+        
+        if ($user->role === 'superadmin') {
+            return redirect()->route('admin.dashboard');
+        }
+        
         if ($user->role === 'vendor') {
             return redirect()->route('vendor.dashboard');
         }

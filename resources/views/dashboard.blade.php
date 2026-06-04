@@ -86,6 +86,18 @@
                         </a>
                     </div>
                 </div>
+
+                <!-- Mitra Promo Banner -->
+                @if(Auth::user()->role === 'customer')
+                <div class="bg-gradient-to-br from-[#de2169] to-[#c21958] rounded-[2rem] p-6 shadow-lg shadow-pink-500/20 text-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 rounded-full bg-white opacity-10 blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <h3 class="font-bold text-lg mb-2 relative z-10">Ingin Penghasilan Tambahan?</h3>
+                    <p class="text-pink-100 text-sm mb-4 relative z-10">Bergabunglah sebagai Mitra Vendor kami dan mulai hasilkan uang sesuai keahlian Anda!</p>
+                    <a href="{{ route('vendor.register') }}" class="inline-block w-full text-center bg-white text-[#de2169] font-bold text-sm py-2.5 rounded-xl hover:bg-pink-50 transition-colors shadow-sm relative z-10">
+                        Daftar Menjadi Mitra
+                    </a>
+                </div>
+                @endif
             </div>
 
             <!-- Right Column: Requests List -->
