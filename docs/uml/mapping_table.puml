@@ -1,0 +1,23 @@
+@startuml
+allow_mixing
+skinparam defaultTextAlignment left
+skinparam wrapWidth 300
+
+skinparam note {
+    BorderColor transparent
+    BackgroundColor transparent
+    Shadowing false
+}
+
+title <size:18><b>MAPPING TABLE KE PHP</b></size>
+
+note as n
+|= <#151C2B><color:white> **Class** </color> |= <#BD143C><color:white> **Atribut utama** </color> |= <#BD143C><color:white> **Operation** </color> |= <#BD143C><color:white> **Catatan sintaks** </color> |
+| <#F2F7FB><color:#BD143C> **User** </color> | $id, $name, $email,\n$balance, $role | vendorProfile(),\nserviceRequests(),\ntransactions() | Model utama,\nmemiliki relasi\nHasOne dan\nHasMany |
+|<#F2F7FB><color:#BD143C> **VendorProfile** </color> | $id, $business_name,\n$status | user(), services(),\ngetCityNameAttribute(),\ngetProvinceNameAttribute() | BelongsTo User,\nHasMany\nVendorService |
+|<#F2F7FB><color:#BD143C> **VendorService** </color> | $id, $name, $price,\n$description | vendorProfile() | BelongsTo\nVendorProfile |
+|<#F2F7FB><color:#BD143C> **ServiceRequest** </color> | $id, $title, $status,\n$selected_services,\n$max_budget | customer(), category(),\nquotations() | BelongsTo User,\nHasMany\nQuotation |
+| <#F2F7FB><color:#BD143C> **Quotation** </color> | $id, $amount, $status | serviceRequest(),\nvendorProfile() | BelongsTo\nServiceRequest dan\nVendorProfile |
+| <#F2F7FB><color:#BD143C> **Transaction** </color> | $id, $amount, $type,\n$description | user() | BelongsTo User |
+end note
+@enduml

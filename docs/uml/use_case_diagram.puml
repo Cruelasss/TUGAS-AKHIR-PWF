@@ -1,0 +1,68 @@
+@startuml
+left to right direction
+actor "Pelanggan" as Cust
+actor "Mitra (Vendor)" as Vendor
+actor "Superadmin" as Admin
+
+package "Bantu Apa Aja" {
+  usecase "Register" as UC1
+  usecase "Login" as UC0
+  
+  usecase "Topup Saldo (Wallet)" as UC2
+  usecase "Cari Jasa & Filter Lokasi" as UC3
+  usecase "Pesan Jasa (Sistem Keranjang)" as UC4
+  usecase "Bayar Escrow" as UC5
+  usecase "Konfirmasi Pekerjaan Selesai" as UC6
+  usecase "Laporkan Kendala (Dispute)" as UC8
+
+  usecase "Daftar Menjadi Mitra" as UC9
+  usecase "Kelola Layanan & Harga" as UC10
+  usecase "Terima Pesanan Masuk" as UC11
+  usecase "Tandai Pekerjaan Selesai" as UC12
+
+  usecase "Verifikasi Mitra Baru" as UC13
+  usecase "Selesaikan Sengketa (Dispute)" as UC14
+  usecase "Validasi Escrow" as UC15
+  usecase "Kelola Mitra" as UC16
+}
+
+Cust --> UC1
+Cust --> UC0
+Cust --> UC2
+Cust --> UC3
+Cust --> UC4
+Cust --> UC5
+Cust --> UC6
+Cust --> UC8
+
+Vendor --> UC1
+Vendor --> UC0
+Vendor --> UC9
+Vendor --> UC10
+Vendor --> UC11
+Vendor --> UC12
+
+Admin --> UC1
+Admin --> UC0
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+
+UC2 ..> UC0 : <<include>>
+UC3 ..> UC0 : <<include>>
+UC4 ..> UC0 : <<include>>
+UC5 ..> UC0 : <<include>>
+UC6 ..> UC0 : <<include>>
+UC8 ..> UC0 : <<include>>
+UC9 ..> UC0 : <<include>>
+UC10 ..> UC0 : <<include>>
+UC11 ..> UC0 : <<include>>
+UC12 ..> UC0 : <<include>>
+UC13 ..> UC0 : <<include>>
+UC14 ..> UC0 : <<include>>
+UC15 ..> UC0 : <<include>>
+UC16 ..> UC0 : <<include>>
+
+UC4 ..> UC5 : <<include>>
+@enduml

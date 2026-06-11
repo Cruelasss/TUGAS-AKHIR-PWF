@@ -1,0 +1,63 @@
+@startuml
+class User {
+  +id: bigint
+  +name: string
+  +email: string
+  +balance: decimal
+  +role: string
+  +vendorProfile(): HasOne
+  +serviceRequests(): HasMany
+  +transactions(): HasMany
+}
+
+class VendorProfile {
+  +id: bigint
+  +business_name: string
+  +status: string
+  +user(): BelongsTo
+  +services(): HasMany
+  +getCityNameAttribute(): string
+  +getProvinceNameAttribute(): string
+}
+
+class VendorService {
+  +id: bigint
+  +name: string
+  +price: decimal
+  +description: string
+  +vendorProfile(): BelongsTo
+}
+
+class ServiceRequest {
+  +id: bigint
+  +title: string
+  +status: string
+  +selected_services: json
+  +max_budget: decimal
+  +customer(): BelongsTo
+  +category(): BelongsTo
+  +quotations(): HasMany
+}
+
+class Transaction {
+  +id: bigint
+  +amount: decimal
+  +type: string
+  +description: string
+  +user(): BelongsTo
+}
+
+class Quotation {
+  +id: bigint
+  +amount: decimal
+  +status: string
+  +serviceRequest(): BelongsTo
+  +vendorProfile(): BelongsTo
+}
+
+User "1" -- "0..1" VendorProfile
+VendorProfile "1" -- "0..*" VendorService
+User "1" -- "0..*" ServiceRequest
+ServiceRequest "1" -- "0..1" Quotation
+User "1" -- "0..*" Transaction
+@enduml

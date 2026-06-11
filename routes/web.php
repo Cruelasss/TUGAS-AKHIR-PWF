@@ -16,7 +16,16 @@ use Laravolt\Indonesia\Models\City;
 use Laravolt\Indonesia\Models\District;
 use Laravolt\Indonesia\Models\Village;
 
+use App\Http\Controllers\PublicServiceController;
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/jasa/search', [PublicServiceController::class, 'search'])->name('jasa.search');
+Route::get('/jasa/{id}', [PublicServiceController::class, 'show'])->where('id', '[0-9]+')->name('jasa.show');
+Route::get('/vendor/{id}', [PublicServiceController::class, 'showVendor'])->where('id', '[0-9]+')->name('vendor.show');
+Route::post('/checkout/prepare', [PublicServiceController::class, 'prepareCheckout'])->name('checkout.prepare');
+Route::get('/checkout', [PublicServiceController::class, 'checkout'])->name('checkout');
+Route::post('/checkout', [PublicServiceController::class, 'processCheckout'])->name('checkout.process');
 
 // Region API
 Route::get('/api/regions/cities', function(Illuminate\Http\Request $request) {
@@ -41,14 +50,18 @@ Route::middleware('auth')->group(function () {
     
     Route::get('/requests/create', [ServiceRequestController::class, 'create'])->name('requests.create');
     Route::post('/requests', [ServiceRequestController::class, 'store'])->name('requests.store');
+    Route::get('/requests/store-direct', [ServiceRequestController::class, 'storeDirect'])->name('requests.store.direct');
     
     // Service Request State Machine
     Route::post('/requests/{id}/start', [ServiceRequestController::class, 'startWork'])->name('requests.start');
     Route::post('/requests/{id}/finish', [ServiceRequestController::class, 'finishWork'])->name('requests.finish');
+    Route::get('/requests/{id}/rate', [ServiceRequestController::class, 'rateView'])->name('requests.rate');
     Route::post('/requests/{id}/confirm', [ServiceRequestController::class, 'confirmCompletion'])->name('requests.confirm');
     Route::post('/requests/{id}/dispute', [ServiceRequestController::class, 'reportDispute'])->name('requests.dispute');
 
     Route::get('/vendor/dashboard', [VendorDashboardController::class, 'index'])->name('vendor.dashboard');
+    Route::post('/vendor/services', [App\Http\Controllers\VendorServiceController::class, 'store'])->name('vendor.services.store');
+    Route::delete('/vendor/services/{id}', [App\Http\Controllers\VendorServiceController::class, 'destroy'])->name('vendor.services.destroy');
     Route::post('/requests/{id}/quotations', [QuotationController::class, 'store'])->name('quotations.store');
     Route::post('/quotations/{id}/accept', [QuotationController::class, 'accept'])->name('quotations.accept');
 

@@ -22,17 +22,21 @@
                 
                 <div class="p-6 divide-y divide-gray-100">
                     @forelse ($pendingVendors as $vendor)
-                        <div class="py-6 flex flex-col md:flex-row gap-6 items-start justify-between">
-                            <div class="flex-1">
+                        <div x-data="{ showFiles: false }" class="py-6 border-b border-gray-100 last:border-0">
+                            <div class="flex flex-col md:flex-row gap-6 items-start justify-between">
+                                <div class="flex-1">
                                 <h4 class="text-xl font-bold text-gray-900 mb-1">{{ $vendor->business_name }}</h4>
                                 <p class="text-sm text-gray-500 mb-2">{{ $vendor->business_email }} | {{ $vendor->phone_number }}</p>
                                 <p class="text-xs text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-100 mb-3">
                                     <strong>Kategori:</strong> {{ $vendor->category_id }}<br>
-                                    <strong>Alamat:</strong> {{ $vendor->full_address }}, {{ $vendor->city }}
+                                    <strong>Alamat:</strong> {{ $vendor->full_address }}, {{ $vendor->city_name }}
                                 </p>
                             </div>
                             
                             <div class="flex gap-2">
+                                <button @click="showFiles = !showFiles" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors text-sm">
+                                    Lihat Dokumen
+                                </button>
                                 <form action="{{ route('admin.vendor.approve', $vendor->id) }}" method="POST">
                                     @csrf
                                     <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition-colors text-sm">
@@ -47,6 +51,46 @@
                                 </form>
                             </div>
                         </div>
+                        
+                        <!-- Document Preview Area -->
+                        <div x-show="showFiles" x-collapse class="mt-4 p-4 bg-gray-50 border border-gray-200 rounded-xl">
+                            <h5 class="font-bold text-sm text-gray-700 mb-3">Dokumen Verifikasi (Klik untuk memperbesar)</h5>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                @if($vendor->ktp_path)
+                                    <div>
+                                        <p class="text-xs font-semibold text-gray-500 mb-1">KTP</p>
+                                        <a href="{{ asset('storage/' . $vendor->ktp_path) }}" target="_blank">
+                                            <img src="{{ asset('storage/' . $vendor->ktp_path) }}" class="w-full h-32 object-cover rounded-lg shadow border border-gray-200 hover:opacity-75 transition">
+                                        </a>
+                                    </div>
+                                @endif
+                                @if($vendor->selfie_path)
+                                    <div>
+                                        <p class="text-xs font-semibold text-gray-500 mb-1">Selfie dengan KTP</p>
+                                        <a href="{{ asset('storage/' . $vendor->selfie_path) }}" target="_blank">
+                                            <img src="{{ asset('storage/' . $vendor->selfie_path) }}" class="w-full h-32 object-cover rounded-lg shadow border border-gray-200 hover:opacity-75 transition">
+                                        </a>
+                                    </div>
+                                @endif
+                                @if($vendor->skck_path)
+                                    <div>
+                                        <p class="text-xs font-semibold text-gray-500 mb-1">SKCK</p>
+                                        <a href="{{ asset('storage/' . $vendor->skck_path) }}" target="_blank">
+                                            <img src="{{ asset('storage/' . $vendor->skck_path) }}" class="w-full h-32 object-cover rounded-lg shadow border border-gray-200 hover:opacity-75 transition">
+                                        </a>
+                                    </div>
+                                @endif
+                                @if($vendor->domicile_path)
+                                    <div>
+                                        <p class="text-xs font-semibold text-gray-500 mb-1">Surat Keterangan Domisili</p>
+                                        <a href="{{ asset('storage/' . $vendor->domicile_path) }}" target="_blank">
+                                            <img src="{{ asset('storage/' . $vendor->domicile_path) }}" class="w-full h-32 object-cover rounded-lg shadow border border-gray-200 hover:opacity-75 transition">
+                                        </a>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
                     @empty
                         <div class="text-center py-12 text-gray-500">
                             <p>Tidak ada vendor yang menunggu persetujuan.</p>

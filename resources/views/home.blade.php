@@ -94,15 +94,35 @@
                         Mulai dari renovasi rumah, service elektronik, hingga kebersihan. Temukan tukang profesional dalam hitungan menit dengan garansi uang kembali.
                     </p>
                     
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-                        <a href="{{ route('login') }}" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-1 transition-all duration-300">
-                            Pesan Jasa Sekarang
-                            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </a>
-                        <a href="#cara-kerja" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-700 bg-white border-2 border-slate-200 rounded-full hover:border-slate-300 hover:bg-slate-50 transition-all duration-300">
-                            Cara Kerja
-                        </a>
-                    </div>
+                    <form action="{{ url('/jasa/search') }}" method="GET" class="mt-8 bg-white p-3 rounded-2xl shadow-xl border border-slate-200 flex flex-col sm:flex-row gap-3 relative z-20">
+                        <div class="flex-1 border-b sm:border-b-0 sm:border-r border-slate-200 pr-0 sm:pr-3 relative">
+                            <label class="block text-[10px] font-bold text-[#de2169] uppercase tracking-wider mb-1 pl-1 flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                Jasa
+                            </label>
+                            <select name="category" class="w-full border-none focus:ring-0 text-slate-700 font-bold bg-transparent text-sm cursor-pointer outline-none pb-2 sm:pb-0" required>
+                                <option value="">Pilih Jasa...</option>
+                                @foreach($categories as $cat)
+                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="flex-1 pr-0 sm:pr-3 relative">
+                            <label class="block text-[10px] font-bold text-[#de2169] uppercase tracking-wider mb-1 pl-1 flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                Lokasi
+                            </label>
+                            <select name="location" class="w-full border-none focus:ring-0 text-slate-700 font-bold bg-transparent text-sm cursor-pointer outline-none">
+                                <option value="">Semua Lokasi</option>
+                                @foreach($locations as $prov)
+                                    <option value="{{ $prov->name }}">{{ $prov->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button type="submit" class="bg-[#de2169] hover:bg-[#c21958] text-white font-bold px-8 py-3 rounded-xl transition-colors whitespace-nowrap shadow-md">
+                            Temukan Jasa
+                        </button>
+                    </form>
 
                     <div class="pt-8 flex items-center justify-center lg:justify-start gap-4 text-sm font-medium text-slate-500">
                         <div class="flex -space-x-2">

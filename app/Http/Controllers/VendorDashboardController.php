@@ -20,8 +20,13 @@ class VendorDashboardController extends Controller
             return view('vendor.pending_verification', compact('vendorProfile'));
         }
 
-        // Show open requests to vendor
-        $requests = ServiceRequest::where('status', 'open')->orderBy('created_at', 'desc')->get();
-        return view('vendor.dashboard', compact('requests'));
+        // Show jobs assigned to this vendor (accepted quotations)
+        $activeJobs = ServiceRequest::whereHas('quotations', function($q) use ($vendorProfile) {
+            $q->where('vendor_profile_id', $vendorProfile->id)->where('status', 'accepted');
+        })->orderBy('created_at', 'desc')->get();
+
+        $services = $vendorProfile->services;
+
+        return view('vendor.dashboard', compact('activeJobs', 'services', 'vendorProfile'));
     }
 }

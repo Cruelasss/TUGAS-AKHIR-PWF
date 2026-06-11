@@ -1,0 +1,34 @@
+@startuml
+actor Pelanggan as P
+participant "Web APP" as Web
+participant "ServiceRequest\nController" as SRC
+participant "Database" as DB
+actor Mitra as M
+
+P -> Web : Pilih Jasa & Klik Pesan
+Web -> SRC : storeDirect(Request)
+SRC -> DB : Check Saldo Pelanggan
+alt Saldo Cukup
+  SRC -> DB : Kurangi Saldo Pelanggan
+  SRC -> DB : Catat Transaction (escrow_hold)
+  SRC -> DB : Insert ServiceRequest (status: in_progress)
+  SRC -> DB : Insert Quotation (status: accepted)
+  SRC --> Web : Success Redirect
+  Web --> P : Tampilkan Pesanan Aktif
+  
+  M -> Web : Lihat Pesanan Aktif
+  M -> Web : Kerjakan Jasa
+  M -> SRC : finishWork(id)
+  SRC -> DB : Update Status (Waiting Confirmation)
+  
+  P -> Web : Periksa Jasa
+  P -> SRC : confirmCompletion(Request)
+  SRC -> DB : Update ServiceRequest (status: completed)
+  SRC -> DB : Tambah Saldo Mitra (escrow_release)
+  SRC -> DB : Catat Transaction (escrow_release)
+  SRC --> Web : Berhasil Konfirmasi
+else Saldo Tidak Cukup
+  SRC --> Web : Redirect Topup
+  Web --> P : Tampilkan Error Saldo
+end
+@enduml

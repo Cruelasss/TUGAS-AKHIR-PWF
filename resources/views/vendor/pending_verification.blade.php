@@ -26,4 +26,20 @@
             </div>
         </div>
     </div>
+
+    <!-- SweetAlert2 untuk notifikasi sukses -->
+    @if(session('success'))
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: '{{ session("success") }}',
+                    confirmButtonColor: '#de2169',
+                    confirmButtonText: 'OK'
+                });
+            });
+        </script>
+    @endif
 </x-app-layout>

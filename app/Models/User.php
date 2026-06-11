@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function vendorProfile()
+    {
+        return $this->hasOne(VendorProfile::class)->latest(); // Use latest() just in case there are duplicates
+    }
 }

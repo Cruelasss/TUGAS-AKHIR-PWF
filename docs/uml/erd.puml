@@ -1,0 +1,75 @@
+@startuml
+entity "users" as users {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  email : varchar
+  password : varchar
+  balance : decimal
+  role : enum (user, superadmin)
+}
+
+entity "vendor_profiles" as vendors {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * category_id : bigint <<FK>>
+  business_name : varchar
+  province : varchar (kode Laravolt)
+  city : varchar (kode Laravolt)
+  status : enum (pending, approved, rejected)
+}
+
+entity "categories" as categories {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  icon : varchar
+}
+
+entity "vendor_services" as vendor_services {
+  * id : bigint <<PK>>
+  --
+  * vendor_profile_id : bigint <<FK>>
+  name : varchar
+  price : decimal
+  description : text
+}
+
+entity "service_requests" as service_requests {
+  * id : bigint <<PK>>
+  --
+  * customer_id : bigint <<FK>>
+  * category_id : bigint <<FK>>
+  title : varchar
+  status : enum (open, in_progress, completed, disputed)
+  selected_services : json
+  max_budget : decimal
+}
+
+entity "quotations" as quotations {
+  * id : bigint <<PK>>
+  --
+  * service_request_id : bigint <<FK>>
+  * vendor_profile_id : bigint <<FK>>
+  amount : decimal
+  status : enum (accepted)
+}
+
+entity "transactions" as transactions {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  amount : decimal
+  type : enum (topup, payment, income, escrow_hold, escrow_release)
+}
+
+users ||--o| vendors
+categories ||--o{ vendors
+vendors ||--o{ vendor_services
+users ||--o{ service_requests
+categories ||--o{ service_requests
+service_requests ||--o| quotations
+vendors ||--o{ quotations
+users ||--o{ transactions
+@enduml

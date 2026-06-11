@@ -1,0 +1,34 @@
+@startuml
+|Pelanggan|
+start
+:Mencari Jasa berdasarkan Kategori & Lokasi;
+:Melihat Detail Vendor;
+:Memilih Layanan Jasa (Checkbox);
+:Melakukan Checkout;
+if (Saldo Cukup?) then (Tidak)
+  :Diarahkan Topup Saldo;
+  stop
+else (Ya)
+  :Dana dipotong & Masuk Escrow;
+  |Sistem|
+  :Ubah Status Pesanan ke "In Progress";
+  |Mitra (Vendor)|
+  :Menerima Notifikasi/Pesanan Masuk;
+  :Mengerjakan Jasa di Lokasi;
+  :Tandai Pekerjaan Selesai;
+  |Pelanggan|
+  :Memeriksa Hasil Pekerjaan;
+  if (Ada masalah?) then (Ya)
+    :Ajukan Dispute;
+    |Superadmin|
+    :Menyelesaikan Sengketa;
+  else (Tidak)
+    |Pelanggan|
+    :Konfirmasi Pekerjaan Selesai;
+    |Sistem|
+    :Escrow Dirilis ke Saldo Mitra;
+  endif
+|Sistem|
+:Selesai;
+stop
+@enduml

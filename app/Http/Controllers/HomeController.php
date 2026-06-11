@@ -10,7 +10,9 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home');
+        $categories = \App\Models\Category::all();
+        $locations = \Laravolt\Indonesia\Models\Province::orderBy('name')->get();
+        return view('home', compact('categories', 'locations'));
     }
 
     public function dashboard()
@@ -24,7 +26,11 @@ class HomeController extends Controller
         if ($user->role === 'vendor') {
             return redirect()->route('vendor.dashboard');
         }
+
         $requests = ServiceRequest::where('customer_id', $user->id)->orderBy('created_at', 'desc')->get();
-        return view('dashboard', compact('requests'));
+        $categories = \App\Models\Category::all();
+        $locations = \Laravolt\Indonesia\Models\Province::orderBy('name')->get();
+        
+        return view('dashboard', compact('requests', 'categories', 'locations'));
     }
 }

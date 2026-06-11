@@ -31,15 +31,20 @@
 
             <!-- Upload Logo Section -->
             <div class="flex flex-col items-center justify-center mb-12">
-                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                    <svg class="w-12 h-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4 relative overflow-hidden group border-2 border-gray-200">
+                    <img id="img-logo" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                    <svg id="plus-logo" class="w-12 h-12 text-gray-300 z-10 relative" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
+                    <!-- Action Overlay for Logo -->
+                    <div id="actions-logo" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button type="button" onclick="removeFile('logo')" class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                    </div>
                 </div>
                 <div class="relative overflow-hidden inline-block border border-[#46A7B3] bg-white text-[#46A7B3] px-6 py-2 cursor-pointer mb-4 hover:bg-gray-50 transition-colors">
                     <span class="text-xs font-semibold">Upload Logo</span>
-                    <input type="file" name="logo" class="absolute left-0 top-0 opacity-0 cursor-pointer w-full h-full">
+                    <input type="file" name="logo" id="file-logo" accept="image/*" onchange="handleFileSelect(this, 'logo')" class="absolute left-0 top-0 opacity-0 cursor-pointer w-full h-full">
                 </div>
                 <div class="border border-gray-200 px-6 py-3 text-center max-w-sm">
                     <p class="text-[10px] text-gray-500 font-medium">Upload logo usaha Anda di sini, dalam format file JPG, JPEG, atau PNG Ukuran minimum: 300px</p>
@@ -148,26 +153,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-gray-800 mb-1">Provinsi</label>
-                        <select class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm">
-                            <option>Semua Provinsi</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-800 mb-1">Kota</label>
-                        <select class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm">
-                            <option>Semua Kota/Kabupaten</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-800 mb-1">Kecamatan</label>
-                        <select class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm">
-                            <option>Semua Kecamatan</option>
-                        </select>
-                    </div>
-                    <div>
                         <label class="block text-xs font-bold text-gray-800 mb-1">Alamat lengkap</label>
-                        <textarea name="address" rows="2" class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm resize-none" placeholder="Alamat Lengkap" required></textarea>
+                        <textarea name="address" rows="2" class="w-full border border-gray-300 focus:ring-0 focus:border-[#46A7B3] p-2 text-sm text-gray-400 rounded-none shadow-sm resize-none" placeholder="Alamat Lengkap (Jalan, RT/RW, Patokan)" required></textarea>
                     </div>
                 </div>
             </div>
@@ -179,45 +166,80 @@
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
                     <!-- Foto KTP -->
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors">
-                            <span class="text-6xl text-[#46A7B3] font-light leading-none">+</span>
-                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="preview-container-ktp" class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative bg-white group overflow-hidden">
+                            <span class="text-6xl text-[#46A7B3] font-light leading-none z-10" id="plus-ktp">+</span>
+                            <img id="img-ktp" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                            <input type="file" name="ktp_file" id="file-ktp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" accept="image/*" onchange="handleFileSelect(this, 'ktp')">
+                            
+                            <!-- Action Overlay -->
+                            <div id="actions-ktp" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button type="button" onclick="document.getElementById('file-ktp').click()" class="bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-gray-100">Ganti</button>
+                                <button type="button" onclick="removeFile('ktp')" class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                            </div>
                         </div>
                         <span class="text-[10px] text-gray-700 font-bold mt-2 text-center">Foto/scan KTP*</span>
                     </div>
                     
                     <!-- Foto Diri dgn KTP -->
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors">
-                            <span class="text-6xl text-[#46A7B3] font-light leading-none">+</span>
-                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="preview-container-ktp_selfie" class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative bg-white group overflow-hidden">
+                            <span class="text-6xl text-[#46A7B3] font-light leading-none z-10" id="plus-ktp_selfie">+</span>
+                            <img id="img-ktp_selfie" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                            <input type="file" name="ktp_selfie_file" id="file-ktp_selfie" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" accept="image/*" onchange="handleFileSelect(this, 'ktp_selfie')">
+                            
+                            <!-- Action Overlay -->
+                            <div id="actions-ktp_selfie" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button type="button" onclick="document.getElementById('file-ktp_selfie').click()" class="bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-gray-100">Ganti</button>
+                                <button type="button" onclick="removeFile('ktp_selfie')" class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                            </div>
                         </div>
                         <span class="text-[10px] text-gray-700 font-bold mt-2 text-center">Foto diri bersama KTP*</span>
                     </div>
 
                     <!-- SKCK -->
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors">
-                            <span class="text-6xl text-[#46A7B3] font-light leading-none">+</span>
-                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="preview-container-skck" class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative bg-white group overflow-hidden">
+                            <span class="text-6xl text-[#46A7B3] font-light leading-none z-10" id="plus-skck">+</span>
+                            <img id="img-skck" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                            <input type="file" name="skck_file" id="file-skck" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" accept="image/*" onchange="handleFileSelect(this, 'skck')">
+                            
+                            <!-- Action Overlay -->
+                            <div id="actions-skck" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button type="button" onclick="document.getElementById('file-skck').click()" class="bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-gray-100">Ganti</button>
+                                <button type="button" onclick="removeFile('skck')" class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                            </div>
                         </div>
                         <span class="text-[10px] text-gray-700 font-bold mt-2 text-center leading-tight">Surat Keterangan Catatan Kepolisian (SKCK)*</span>
                     </div>
 
                     <!-- Surat Domisili -->
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors">
-                            <span class="text-6xl text-[#46A7B3] font-light leading-none">+</span>
-                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="preview-container-domicile" class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative bg-white group overflow-hidden">
+                            <span class="text-6xl text-[#46A7B3] font-light leading-none z-10" id="plus-domicile">+</span>
+                            <img id="img-domicile" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                            <input type="file" name="domicile_file" id="file-domicile" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" accept="image/*" onchange="handleFileSelect(this, 'domicile')">
+                            
+                            <!-- Action Overlay -->
+                            <div id="actions-domicile" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button type="button" onclick="document.getElementById('file-domicile').click()" class="bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-gray-100">Ganti</button>
+                                <button type="button" onclick="removeFile('domicile')" class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                            </div>
                         </div>
                         <span class="text-[10px] text-gray-700 font-bold mt-2 text-center leading-tight">Foto/scan surat domisili dari kelurahan**</span>
                     </div>
 
                     <!-- Foto KK -->
                     <div class="flex flex-col items-center">
-                        <div class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative cursor-pointer hover:bg-gray-50 transition-colors">
-                            <span class="text-6xl text-[#46A7B3] font-light leading-none">+</span>
-                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div id="preview-container-kk" class="w-full aspect-square border-2 border-[#46A7B3] flex flex-col items-center justify-center relative bg-white group overflow-hidden">
+                            <span class="text-6xl text-[#46A7B3] font-light leading-none z-10" id="plus-kk">+</span>
+                            <img id="img-kk" src="" class="absolute inset-0 w-full h-full object-cover hidden z-0">
+                            <input type="file" name="kk_file" id="file-kk" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" accept="image/*" onchange="handleFileSelect(this, 'kk')">
+                            
+                            <!-- Action Overlay -->
+                            <div id="actions-kk" class="absolute inset-0 bg-black/50 hidden flex-col items-center justify-center gap-2 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button type="button" onclick="document.getElementById('file-kk').click()" class="bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-gray-100">Ganti</button>
+                                <button type="button" onclick="removeFile('kk')" class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-sm hover:bg-red-600">Hapus</button>
+                            </div>
                         </div>
                         <span class="text-[10px] text-gray-700 font-bold mt-2 text-center">Foto KK</span>
                     </div>
@@ -302,5 +324,56 @@
                 }
             });
         });
+
+        // File Preview Logic
+        function handleFileSelect(input, type) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById('img-' + type).src = e.target.result;
+                    document.getElementById('img-' + type).classList.remove('hidden');
+                    document.getElementById('plus-' + type).classList.add('hidden');
+                    document.getElementById('actions-' + type).classList.remove('hidden');
+                    document.getElementById('actions-' + type).classList.add('flex');
+                    
+                    showToast('Dokumen berhasil diunggah!');
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removeFile(type) {
+            document.getElementById('file-' + type).value = '';
+            document.getElementById('img-' + type).src = '';
+            document.getElementById('img-' + type).classList.add('hidden');
+            document.getElementById('plus-' + type).classList.remove('hidden');
+            
+            let actions = document.getElementById('actions-' + type);
+            actions.classList.add('hidden');
+            actions.classList.remove('flex');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-emerald-500 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50';
+            toast.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span class="font-bold text-sm">${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-20', 'opacity-0');
+            }, 100);
+            
+            // Animate out
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
     </script>
 </x-app-layout>

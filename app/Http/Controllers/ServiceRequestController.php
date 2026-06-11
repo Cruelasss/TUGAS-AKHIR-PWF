@@ -17,7 +17,6 @@ class ServiceRequestController extends Controller
     {
         $request->validate([
             'category_id' => 'required',
-            'subcategory_id' => 'required',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'address' => 'required|string',
@@ -28,7 +27,6 @@ class ServiceRequestController extends Controller
         ServiceRequest::create([
             'customer_id' => Auth::id(),
             'category_id' => $request->category_id,
-            'subcategory_id' => $request->subcategory_id,
             'title' => $request->title,
             'description' => $request->description,
             'address' => $request->address,
@@ -38,6 +36,68 @@ class ServiceRequestController extends Controller
         ]);
 
         return redirect()->route('home')->with('success', 'Permintaan jasa berhasil dibuat! Menunggu penawaran dari vendor.');
+    }
+
+    public function storeDirect(Request $request)
+    {
+        if (!$request->session()->has('booking')) {
+            return redirect()->route('home');
+        }
+
+        $booking = $request->session()->get('booking');
+        $user = Auth::user();
+
+        // 1. Check Balance
+        if ($user->balance < $booking['total_price']) {
+            return redirect()->route('dashboard')->with('error', 'Saldo Anda tidak mencukupi untuk melakukan pemesanan ini. Silakan topup terlebih dahulu.');
+        }
+
+        // 2. Deduct Escrow
+        $user->balance -= $booking['total_price'];
+        $user->save();
+
+        \App\Models\Transaction::create([
+            'user_id' => $user->id,
+            'amount' => -$booking['total_price'],
+            'type' => 'escrow_hold',
+            'description' => 'Pembayaran Pesanan Jasa',
+            'reference_id' => null // will update later
+        ]);
+
+        // 3. Create Service Request
+        $serviceNames = [];
+        if (!empty($booking['selected_services'])) {
+            foreach ($booking['selected_services'] as $svc) {
+                $serviceNames[] = $svc['name'];
+            }
+        }
+        $titleStr = !empty($serviceNames) ? implode(', ', $serviceNames) : 'Pesanan Custom';
+
+        $serviceRequest = ServiceRequest::create([
+            'customer_id' => $user->id,
+            'category_id' => $booking['category_id'],
+            'title' => 'Pesanan Jasa: ' . \Illuminate\Support\Str::limit($titleStr, 50),
+            'description' => "Jadwal Pengerjaan: " . $booking['date'] . "\nCatatan Tambahan: " . ($booking['contact']['notes'] ?? '-'),
+            'address' => $booking['contact']['address'],
+            'city' => $booking['contact']['location'],
+            'max_budget' => $booking['total_price'],
+            'selected_services' => json_encode($booking['selected_services'] ?? []),
+            'status' => 'in_progress' // Directly in progress since vendor is chosen
+        ]);
+
+        // 4. Create Accepted Quotation
+        $quotation = \App\Models\Quotation::create([
+            'service_request_id' => $serviceRequest->id,
+            'vendor_profile_id' => $booking['vendor_id'],
+            'amount' => $booking['total_price'],
+            'message' => 'Pesanan langsung dari pelanggan.',
+            'status' => 'accepted'
+        ]);
+
+        // Clean up session
+        $request->session()->forget('booking');
+
+        return redirect()->route('dashboard')->with('success', 'Pesanan berhasil dibuat! Saldo Anda telah dipotong dan ditahan di sistem Escrow. Mitra akan segera menghubungi Anda.');
     }
 
     public function startWork($id)
@@ -59,15 +119,36 @@ class ServiceRequestController extends Controller
         return back()->with('success', 'Tugas ditandai selesai. Menunggu konfirmasi dari pelanggan.');
     }
 
-    public function confirmCompletion($id)
+    public function rateView($id)
     {
+        $req = ServiceRequest::findOrFail($id);
+        
+        // Ensure only customer can rate
+        if ($req->customer_id != Auth::id() || $req->status != 'in_progress') {
+            return redirect()->route('dashboard');
+        }
+        
+        $acceptedQuote = $req->quotations()->where('status', 'accepted')->first();
+        
+        return view('service_requests.rate', compact('req', 'acceptedQuote'));
+    }
+
+    public function confirmCompletion(Request $request, $id)
+    {
+        $request->validate([
+            'score' => 'required|integer|min:1|max:5',
+            'review' => 'nullable|string'
+        ]);
+
         $req = ServiceRequest::findOrFail($id);
         $req->update(['status' => 'completed']);
 
         // Escrow Release
         $acceptedQuote = $req->quotations()->where('status', 'accepted')->first();
         if ($acceptedQuote) {
-            $vendorUser = $acceptedQuote->vendorProfile->user;
+            $vendorProfile = $acceptedQuote->vendorProfile;
+            $vendorUser = $vendorProfile->user;
+            
             $vendorUser->balance += $acceptedQuote->amount;
             $vendorUser->save();
 
@@ -78,9 +159,22 @@ class ServiceRequestController extends Controller
                 'description' => 'Pencairan dana Jasa: ' . $req->title,
                 'reference_id' => $acceptedQuote->id
             ]);
+
+            // Save Rating
+            \App\Models\Rating::create([
+                'vendor_profile_id' => $vendorProfile->id,
+                'user_id' => Auth::id(),
+                'service_request_id' => $req->id,
+                'score' => $request->score,
+                'review' => $request->review
+            ]);
+            
+            // Update average rating
+            $vendorProfile->average_rating = $vendorProfile->ratings()->avg('score');
+            $vendorProfile->save();
         }
 
-        return back()->with('success', 'Konfirmasi berhasil. Dana telah diteruskan ke Vendor.');
+        return redirect()->route('dashboard')->with('success', 'Konfirmasi berhasil. Dana telah diteruskan ke Mitra dan Ulasan Anda telah disimpan.');
     }
 
     public function reportDispute($id)

@@ -1,0 +1,51 @@
+@startuml
+node "Client Tier" {
+  [Browser / Mobile Web] as Client
+}
+
+node "Presentation Tier (Laravel Blade)" {
+  [Public Views]
+  [Vendor Views]
+  [Admin Views]
+}
+
+node "Application Tier (Laravel Controllers)" {
+  [PublicServiceController]
+  [ServiceRequestController]
+  [VendorDashboardController]
+  [WalletController]
+  [AdminDashboardController]
+}
+
+node "Data Access Tier (Eloquent ORM)" {
+  [User Model]
+  [VendorProfile Model]
+  [ServiceRequest Model]
+  [Transaction Model]
+}
+
+database "MySQL Database" {
+  [users table]
+  [vendor_profiles table]
+  [service_requests table]
+  [transactions table]
+  [laravolt regions tables]
+}
+
+Client <--> [Public Views] : HTTP / HTTPS
+Client <--> [Vendor Views] : HTTP / HTTPS
+Client <--> [Admin Views] : HTTP / HTTPS
+
+[Public Views] <--> [PublicServiceController]
+[Vendor Views] <--> [VendorDashboardController]
+[Admin Views] <--> [AdminDashboardController]
+
+[PublicServiceController] <--> [ServiceRequest Model]
+[ServiceRequestController] <--> [Transaction Model]
+[VendorDashboardController] <--> [VendorProfile Model]
+
+[User Model] <--> [users table]
+[VendorProfile Model] <--> [vendor_profiles table]
+[ServiceRequest Model] <--> [service_requests table]
+[Transaction Model] <--> [transactions table]
+@enduml

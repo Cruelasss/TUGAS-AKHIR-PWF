@@ -37,6 +37,44 @@
             </div>
         @endif
 
+        <!-- Search Jasa Banner -->
+        @if(Auth::user()->role === 'customer')
+        <div class="mb-8 bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-pink-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 -mr-10 -mt-10"></div>
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Butuh Jasa Apa Hari Ini?</h2>
+                <p class="text-slate-500 mb-6">Temukan mitra profesional terdekat dengan harga terstandarisasi.</p>
+                <form action="{{ url('/jasa/search') }}" method="GET" class="bg-white p-2 rounded-2xl shadow-lg border border-slate-200 flex flex-col sm:flex-row gap-2 max-w-4xl">
+                    <div class="flex-1 border-b sm:border-b-0 sm:border-r border-slate-200 pr-0 sm:pr-3 relative p-2">
+                        <label class="block text-[10px] font-bold text-[#de2169] uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <i class="fas fa-tools"></i> Jasa
+                        </label>
+                        <select name="category" class="w-full border-none focus:ring-0 text-slate-700 font-bold bg-transparent text-sm cursor-pointer outline-none px-0" required>
+                            <option value="">Pilih Jasa...</option>
+                            @foreach($categories as $cat)
+                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex-1 pr-0 sm:pr-3 relative p-2">
+                        <label class="block text-[10px] font-bold text-[#de2169] uppercase tracking-wider mb-1 flex items-center gap-1">
+                            <i class="fas fa-map-marker-alt"></i> Lokasi
+                        </label>
+                        <select name="location" class="w-full border-none focus:ring-0 text-slate-700 font-bold bg-transparent text-sm cursor-pointer outline-none px-0">
+                            <option value="">Semua Lokasi</option>
+                            @foreach($locations as $prov)
+                                <option value="{{ $prov->name }}">{{ $prov->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-[#de2169] hover:bg-[#c21958] text-white font-bold px-8 py-3 rounded-xl transition-colors whitespace-nowrap shadow-md mt-2 sm:mt-0">
+                        Cari Mitra
+                    </button>
+                </form>
+            </div>
+        </div>
+        @endif
+
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
             <!-- Left Column: Wallet & Quick Actions -->
@@ -72,11 +110,11 @@
                 <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100">
                     <h3 class="font-bold text-slate-800 mb-4">Aksi Cepat</h3>
                     <div class="grid grid-cols-2 gap-4">
-                        <a href="{{ route('requests.create') }}" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-100 hover:border-indigo-100 text-slate-600 hover:text-indigo-600 transition-colors group">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="{{ route('home') }}" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 hover:bg-pink-50 border border-slate-100 hover:border-pink-100 text-slate-600 hover:text-[#de2169] transition-colors group">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform text-[#de2169]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                             </div>
-                            <span class="text-xs font-bold text-center">Buat Request</span>
+                            <span class="text-xs font-bold text-center">Cari Jasa</span>
                         </a>
                         <a href="{{ route('profile.edit') }}" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-100 hover:border-indigo-100 text-slate-600 hover:text-indigo-600 transition-colors group">
                             <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform">
@@ -114,12 +152,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                 </svg>
                             </div>
-                            <h4 class="text-xl font-bold text-slate-800 mb-2">Belum Ada Permintaan</h4>
-                            <p class="text-slate-500 font-medium mb-8 max-w-sm">Tuliskan kebutuhan Anda, dan vendor profesional kami akan segera memberikan penawaran harga terbaik.</p>
-                            
-                            <a href="{{ route('requests.create') }}" class="px-8 py-3.5 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-indigo-600 shadow-lg hover:shadow-indigo-500/30 transition-all duration-300 hover:-translate-y-1">
-                                Buat Permintaan Sekarang
-                            </a>
+                            <h4 class="text-xl font-bold text-slate-800 mb-2">Belum Ada Pesanan</h4>
+                            <p class="text-slate-500 font-medium mb-8 max-w-sm">Temukan jasa yang Anda butuhkan dan pesan mitra profesional sekarang.</p>
                         </div>
                     @else
                         <div class="divide-y divide-slate-100">
@@ -129,14 +163,14 @@
                                         <h4 class="text-lg font-bold text-slate-800">{{ $req->title }}</h4>
                                         <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
                                             @if($req->status == 'open') bg-blue-100 text-blue-700
-                                            @elseif($req->status == 'taken') bg-amber-100 text-amber-700
+                                            @elseif($req->status == 'in_progress') bg-amber-100 text-amber-700
                                             @elseif($req->status == 'completed') bg-emerald-100 text-emerald-700
                                             @else bg-slate-100 text-slate-700 @endif
                                         ">
-                                            {{ $req->status }}
+                                            {{ $req->status == 'in_progress' ? 'SEDANG DIKERJAKAN' : $req->status }}
                                         </span>
                                     </div>
-                                    <p class="text-sm text-slate-600 mb-4">{{ Str::limit($req->description, 100) }}</p>
+                                    <p class="text-sm text-slate-600 mb-4 whitespace-pre-line">{{ $req->description }}</p>
                                     <div class="flex items-center gap-4 text-xs font-semibold text-slate-500 mb-4">
                                         <div class="flex items-center gap-1">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -146,33 +180,34 @@
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             {{ $req->created_at->diffForHumans() }}
                                         </div>
+                                        <div class="flex items-center gap-1 text-[#de2169]">
+                                            Rp {{ number_format($req->max_budget, 0, ',', '.') }}
+                                        </div>
                                     </div>
 
-                                    @if($req->quotations->count() > 0)
+                                    @php
+                                        $acceptedQuote = $req->quotations()->where('status', 'accepted')->first();
+                                    @endphp
+
+                                    @if($acceptedQuote)
                                         <div class="mt-4 bg-indigo-50/50 rounded-xl p-4 border border-indigo-100">
-                                            <h5 class="text-sm font-bold text-indigo-900 mb-3 border-b border-indigo-100 pb-2">Penawaran Masuk ({{ $req->quotations->count() }})</h5>
-                                            <div class="space-y-3">
-                                                @foreach($req->quotations as $quote)
-                                                    <div class="flex flex-col sm:flex-row justify-between sm:items-center bg-white p-3 rounded-lg shadow-sm border border-slate-100 gap-3">
-                                                        <div>
-                                                            <div class="font-bold text-slate-800 flex items-center gap-2">
-                                                                Rp {{ number_format($quote->amount, 0, ',', '.') }}
-                                                                @if($quote->status == 'accepted')
-                                                                    <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] uppercase">Diterima</span>
-                                                                @endif
-                                                            </div>
-                                                            <p class="text-xs text-slate-500 mt-1">Vendor ID: {{ $quote->vendor_profile_id }} &bull; "{{ $quote->message }}"</p>
-                                                        </div>
-                                                        @if($req->status == 'open' && $quote->status == 'pending')
-                                                            <form action="{{ route('quotations.accept', $quote->id) }}" method="POST">
-                                                                @csrf
-                                                                <button class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition-colors">
-                                                                    Terima & Bayar
-                                                                </button>
-                                                            </form>
-                                                        @endif
-                                                    </div>
-                                                @endforeach
+                                            <h5 class="text-sm font-bold text-indigo-900 mb-3 border-b border-indigo-100 pb-2">Informasi Mitra</h5>
+                                            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                                                <div>
+                                                    <p class="font-bold text-slate-800">{{ $acceptedQuote->vendorProfile->business_name }}</p>
+                                                    <p class="text-xs text-slate-500 mt-1"><i class="fas fa-phone mr-1"></i> {{ $acceptedQuote->vendorProfile->phone_number ?? '-' }}</p>
+                                                </div>
+                                                <div class="flex gap-2">
+                                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $acceptedQuote->vendorProfile->phone_number ?? '628123456789') }}?text=Halo%20Mitra%20{{ urlencode($acceptedQuote->vendorProfile->business_name) }},%20saya%20pemesan%20dari%20Bantu%20Apa%20Aja." target="_blank" class="bg-[#25D366] hover:bg-[#128C7E] text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition-colors text-center flex items-center gap-1">
+                                                        <i class="fab fa-whatsapp"></i> WA Mitra
+                                                    </a>
+                                                    
+                                                    @if($req->status == 'in_progress')
+                                                    <a href="{{ route('requests.rate', $req->id) }}" class="bg-[#de2169] hover:bg-[#c21958] text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition-colors whitespace-nowrap text-center flex items-center gap-1">
+                                                        Konfirmasi Selesai
+                                                    </a>
+                                                    @endif
+                                                </div>
                                             </div>
                                         </div>
                                     @endif

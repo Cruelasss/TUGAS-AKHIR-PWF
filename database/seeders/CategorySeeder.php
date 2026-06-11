@@ -13,15 +13,26 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $cats = [
-            'Kebersihan',
-            'Servis Elektronik',
-            'Pertukangan & Renovasi',
-            'Otomotif',
-            'Event & Fotografi',
-            'Jasa Pindahan',
-            'Kecantikan & Pijat',
-            'IT & Jaringan',
-            'Lainnya'
+            'Kebersihan (Cleaning Service)',
+            'Servis Elektronik (AC, TV, Kulkas)',
+            'Pertukangan & Tukang Bangunan',
+            'Otomotif & Bengkel Panggilan',
+            'Event Organizer & Fotografi',
+            'Jasa Pindahan & Logistik',
+            'Kecantikan & Pijat Panggilan',
+            'IT, Komputer & Jaringan',
+            'Guru Les & Bimbingan Belajar',
+            'Jasa Desain Grafis & Multimedia',
+            'Tukang Ledeng & Saluran Air',
+            'Jasa Perbaikan Atap & Bocor',
+            'Jasa Keamanan (Satpam Panggilan)',
+            'Jasa Cuci Mobil & Motor (Home Service)',
+            'Jasa Perawatan Taman (Gardening)',
+            'Jasa Catering & Masak',
+            'Jasa Tukang Cukur Panggilan',
+            'Jasa Perawatan Hewan (Pet Grooming)',
+            'Jasa Pengetikan & Terjemahan',
+            'Kategori Lainnya'
         ];
         
         foreach($cats as $c) {
